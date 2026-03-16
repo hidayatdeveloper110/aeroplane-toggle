@@ -1,0 +1,102 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Airplane Mode Toggle</title>
+
+<style>
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#444;
+font-family:Arial;
+}
+
+/* toggle container */
+.toggle{
+width:180px;
+height:70px;
+background:#888;
+border-radius:50px;
+position:relative;
+cursor:pointer;
+overflow:hidden;
+transition:0.4s;
+}
+
+/* road background */
+.toggle::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:
+linear-gradient(#777,#777),
+repeating-linear-gradient(
+90deg,
+yellow 0px,
+yellow 5px,
+transparent 5px,
+transparent 20px
+);
+background-size:100% 100%,100% 6px;
+background-position:center,center;
+}
+
+/* sky background when active */
+.toggle.active{
+background:#6ec6ff;
+}
+
+.toggle.active::before{
+background:
+radial-gradient(circle at 30% 30%, white 10px, transparent 11px),
+radial-gradient(circle at 70% 50%, white 12px, transparent 13px),
+#6ec6ff;
+}
+
+/* airplane circle */
+.circle{
+position:absolute;
+width:60px;
+height:60px;
+background:white;
+border-radius:50%;
+top:5px;
+left:5px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+transition:0.4s;
+}
+
+/* move airplane */
+.toggle.active .circle{
+transform:translateX(110px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="toggle" id="toggle">
+<div class="circle">✈</div>
+</div>
+
+<script>
+
+let toggle = document.getElementById("toggle");
+
+toggle.onclick = function(){
+toggle.classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>
